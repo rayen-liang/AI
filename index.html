@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>股票預測 · More accurate without Jenson</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="title-block">
+        <h1>股票預測</h1>
+        <p class="eyebrow">More accurate without Jenson</p>
+        <p id="datasetBadge" class="dataset-badge">載入資料中...</p>
+      </div>
+      <span id="status" class="status">準備載入資料</span>
+    </header>
+
+    <section class="control-panel">
+      <label>預估起始日期（僅讀取 T-1 前資訊）
+        <select id="dateSelect"></select>
+      </label>
+      <label>神經網路輪數
+        <input id="epochs" type="number" min="10" max="300" value="25">
+      </label>
+      <button id="trainButton" type="button">開始訓練與預估</button>
+    </section>
+
+    <section class="card timeline-card">
+      <div class="timeline-head">
+        <div>
+          <p class="label">TIMELINE</p>
+          <h2>完整股價時間軸</h2>
+          <p id="timelineSummary" class="timeline-sub">建立 20 年時間軸中...</p>
+        </div>
+        <div id="tlPresets" class="preset-group">
+          <button type="button" class="preset-btn" data-preset="focus15">±15 天</button>
+          <button type="button" class="preset-btn" data-preset="3m">3 月</button>
+          <button type="button" class="preset-btn" data-preset="1y">1 年</button>
+          <button type="button" class="preset-btn" data-preset="3y">3 年</button>
+          <button type="button" class="preset-btn" data-preset="5y">5 年</button>
+          <button type="button" class="preset-btn" data-preset="test">測試集</button>
+          <button type="button" class="preset-btn active" data-preset="all">全部</button>
+        </div>
+      </div>
+
+      <div class="timeline-canvas-wrap">
+        <canvas id="timelineChart"></canvas>
+      </div>
+
+      <div class="timeline-sliders">
+        <label class="slider-item">
+          <span>起始：<strong id="tlStartLabel">--</strong></span>
+          <input id="tlStart" type="range" min="0" max="5000" value="0">
+        </label>
+        <label class="slider-item">
+          <span>平移時間軸</span>
+          <input id="tlPan" type="range" min="0" max="5000" value="0">
+        </label>
+        <label class="slider-item">
+          <span>結束：<strong id="tlEndLabel">--</strong></span>
+          <input id="tlEnd" type="range" min="10" max="5031" value="5031">
+        </label>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card chart-card">
+        <div class="card-heading">
+          <div>
+            <p class="label">5-DAY RANGE</p>
+            <h2 id="forecastTitle">等待預測</h2>
+          </div>
+          <div id="trendBadge" class="trend neutral">--</div>
+        </div>
+        <canvas id="forecastChart"></canvas>
+      </article>
+
+      <aside class="card metrics">
+        <p class="label">SUMMARY</p>
+        <div class="metric">
+          <span>資訊截止日（T-1）</span>
+          <strong id="anchorInfo">--</strong>
+        </div>
+        <div class="metric">
+          <span>第 5 天 80% 起伏範圍</span>
+          <strong id="range80Summary">--</strong>
+        </div>
+        <div class="metric">
+          <span>第 5 天 50% 核心範圍</span>
+          <strong id="range50Summary">--</strong>
+        </div>
+        <div class="metric">
+          <span>預估 5 日高低振幅</span>
+          <strong id="predictedSwing">--</strong>
+        </div>
+        <div class="metric">
+          <span>預估日波動率</span>
+          <strong id="predictedDailyVol">--</strong>
+        </div>
+        <div class="metric">
+          <span>本次 5 日命中（80% 帶）</span>
+          <strong id="windowHitRate">--</strong>
+        </div>
+        <div class="metric">
+          <span>測試集 80% 涵蓋率</span>
+          <strong id="testCoverage80">--</strong>
+        </div>
+        <div class="metric">
+          <span>測試集 50% 涵蓋率</span>
+          <strong id="testCoverage50">--</strong>
+        </div>
+        <div class="metric">
+          <span>測試集波動表現</span>
+          <strong id="testVolR2">--</strong>
+        </div>
+        <div class="metric">
+          <span>特徵規模</span>
+          <strong id="featureSummary">--</strong>
+        </div>
+        <p class="metric-note">HAR-EWMA-GJR ＋ VIX 隱含波動 ＋ 因果 Online ACI，嚴格僅使用 ≤ T-1 資訊。</p>
+      </aside>
+    </section>
+
+    <section class="card forecast-list">
+      <p class="label">DAILY BREAKDOWN</p>
+      <div id="forecastRows" class="rows"></div>
+    </section>
+
+    <details class="card fold-card" open>
+      <summary>
+        <span class="label">EVALUATION</span>
+        <span class="fold-title">逐日校準與三引擎模型比較（20% 獨立測試集）</span>
+      </summary>
+      <div class="fold-body">
+        <p class="impact-note">檢視第 1～5 天涵蓋率、平均振幅寬度，以及三引擎整合與靜態基準之比較。</p>
+        <div id="horizonBreakdown" class="horizon-grid"></div>
+        <div class="divider"></div>
+        <div id="modelBreakdown" class="model-grid"></div>
+      </div>
+    </details>
+
+    <details class="card fold-card">
+      <summary>
+        <span class="label">FACTORS</span>
+        <span class="fold-title">百大公司族群、個股與總經指標影響排行</span>
+      </summary>
+      <div class="fold-body">
+        <p class="impact-note">七大產業族群對起伏範圍之貢獻（驗證集 permutation test）</p>
+        <div id="groupImpact" class="impact-grid"></div>
+
+        <div class="divider"></div>
+
+        <div class="impact-header">
+          <div>
+            <p class="impact-note">100 家影響力公司個股排序</p>
+          </div>
+          <div class="impact-controls">
+            <select id="companyGroupFilter" aria-label="篩選產業族群"></select>
+            <input id="companySearch" type="search" placeholder="搜尋公司...">
+            <button id="toggleAllCompanies" type="button" class="secondary-btn">展開全部 100 家</button>
+          </div>
+        </div>
+        <div id="companyImpact" class="impact-grid company-grid"></div>
+
+        <div class="divider"></div>
+
+        <p class="impact-note">市場恐慌指數、生態系離散度與總經指標</p>
+        <div id="indicatorImpact" class="impact-grid"></div>
+      </div>
+    </details>
+
+    <p class="disclaimer">80% 訓練 / 20% 測試嚴格切分 · 僅讀取 ≤ T-1 資訊 · 歷史回測非投資建議。</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
