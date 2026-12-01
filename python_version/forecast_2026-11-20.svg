@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="740" viewBox="0 0 980 740">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; }</style>
+<text x="36" y="42" font-size="22" font-weight="800" fill="#111827">股票預測 · More accurate without Jenson（Python 版）</text>
+<text x="36" y="66" font-size="12.5" fill="#4b5563">資訊截止日（T-1）：2026-11-19（收盤 352.09） → 預估 2026-11-20 起 5 個交易日起伏範圍</text>
+<rect x="36" y="78" width="908" height="32" rx="8" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="50" y="99" font-size="12" font-weight="700" fill="#0f766e">20% 測試集 80% 涵蓋率：79.1% ｜ 本次 5 日命中：4/5 天 (80%) ｜ Winkler 評分：13.91% ｜ 權重：線性回歸 30% / 決策樹 40% / 神經網路 30%</text>
+<text x="76" y="124" font-size="12" font-weight="700" fill="#111827">① 時間軸聚焦（所選日期前 15 天 ～ 後 15 天：2026-10-30 ～ 2026-11-27）</text>
+<line x1="76" y1="130.0" x2="936" y2="130.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="134.0" text-anchor="end" font-size="10.5" fill="#6b7280">458</text>
+<line x1="76" y1="178.8" x2="936" y2="178.8" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="182.8" text-anchor="end" font-size="10.5" fill="#6b7280">416</text>
+<line x1="76" y1="227.5" x2="936" y2="227.5" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="231.5" text-anchor="end" font-size="10.5" fill="#6b7280">374</text>
+<line x1="76" y1="276.2" x2="936" y2="276.2" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="280.2" text-anchor="end" font-size="10.5" fill="#6b7280">332</text>
+<line x1="76" y1="325.0" x2="936" y2="325.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="329.0" text-anchor="end" font-size="10.5" fill="#6b7280">290</text>
+<polygon points="76.0,145.5 121.3,172.5 166.5,181.0 211.8,173.2 257.1,185.7 302.3,227.7 347.6,200.5 392.8,187.8 438.1,179.2 483.4,159.4 528.6,168.9 573.9,177.8 619.2,204.9 664.4,221.6 709.7,219.2 754.9,230.3 800.2,266.3 845.5,210.0 890.7,228.2 936.0,237.3 936.0,288.5 890.7,281.4 845.5,266.0 800.2,314.6 754.9,273.4 709.7,260.3 664.4,264.6 619.2,249.1 573.9,217.8 528.6,210.9 483.4,202.0 438.1,221.4 392.8,231.0 347.6,248.7 302.3,273.5 257.1,217.3 211.8,208.5 166.5,215.2 121.3,206.2 76.0,173.8" fill="rgba(15,118,110,0.10)"/>
+<polyline points="76.0,145.5 121.3,172.5 166.5,181.0 211.8,173.2 257.1,185.7 302.3,227.7 347.6,200.5 392.8,187.8 438.1,179.2 483.4,159.4 528.6,168.9 573.9,177.8 619.2,204.9 664.4,221.6 709.7,219.2 754.9,230.3 800.2,266.3 845.5,210.0 890.7,228.2 936.0,237.3" fill="none" stroke="#059669" stroke-width="1.3"/>
+<polyline points="76.0,173.8 121.3,206.2 166.5,215.2 211.8,208.5 257.1,217.3 302.3,273.5 347.6,248.7 392.8,231.0 438.1,221.4 483.4,202.0 528.6,210.9 573.9,217.8 619.2,249.1 664.4,264.6 709.7,260.3 754.9,273.4 800.2,314.6 845.5,266.0 890.7,281.4 936.0,288.5" fill="none" stroke="#e11d48" stroke-width="1.3"/>
+<polyline points="76.0,190.0 121.3,198.8 166.5,191.6 211.8,202.1 257.1,251.7 302.3,225.7 347.6,210.4 392.8,201.3 438.1,181.6 483.4,190.8 528.6,198.6 573.9,228.1 619.2,244.1 664.4,240.7 709.7,252.9 754.9,291.7 800.2,239.5 845.5,256.3 890.7,264.2 936.0,251.5" fill="none" stroke="#111827" stroke-width="2.2"/>
+<circle cx="76.0" cy="190.0" r="2.8" fill="#111827"/>
+<text x="76.0" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-10-30</text>
+<circle cx="121.3" cy="198.8" r="2.8" fill="#111827"/>
+<circle cx="166.5" cy="191.6" r="2.8" fill="#111827"/>
+<circle cx="211.8" cy="202.1" r="2.8" fill="#111827"/>
+<circle cx="257.1" cy="251.7" r="2.8" fill="#111827"/>
+<text x="257.1" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-11-05</text>
+<circle cx="302.3" cy="225.7" r="2.8" fill="#111827"/>
+<circle cx="347.6" cy="210.4" r="2.8" fill="#111827"/>
+<circle cx="392.8" cy="201.3" r="2.8" fill="#111827"/>
+<circle cx="438.1" cy="181.6" r="2.8" fill="#111827"/>
+<text x="438.1" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-11-11</text>
+<circle cx="483.4" cy="190.8" r="2.8" fill="#111827"/>
+<circle cx="528.6" cy="198.6" r="2.8" fill="#111827"/>
+<circle cx="573.9" cy="228.1" r="2.8" fill="#111827"/>
+<circle cx="619.2" cy="244.1" r="2.8" fill="#111827"/>
+<text x="619.2" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-11-17</text>
+<circle cx="664.4" cy="240.7" r="2.8" fill="#111827"/>
+<circle cx="709.7" cy="252.9" r="2.8" fill="#111827"/>
+<circle cx="754.9" cy="291.7" r="6" fill="#d97706"/>
+<circle cx="800.2" cy="239.5" r="2.8" fill="#111827"/>
+<text x="800.2" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-11-23</text>
+<circle cx="845.5" cy="256.3" r="2.8" fill="#111827"/>
+<circle cx="890.7" cy="264.2" r="2.8" fill="#111827"/>
+<circle cx="936.0" cy="251.5" r="2.8" fill="#111827"/>
+<text x="936.0" y="343" text-anchor="middle" font-size="10" fill="#6b7280">2026-11-27</text>
+<text x="76" y="395" font-size="12" font-weight="700" fill="#111827">② 未來 5 日預估起伏範圍（80% 外帶 P10～P90、50% 核心帶 P25～P75）vs 真實收盤價</text>
+<line x1="76" y1="425.0" x2="936" y2="425.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="429.0" text-anchor="end" font-size="10.5" fill="#6b7280">409</text>
+<line x1="76" y1="481.2" x2="936" y2="481.2" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="485.2" text-anchor="end" font-size="10.5" fill="#6b7280">383</text>
+<line x1="76" y1="537.5" x2="936" y2="537.5" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="541.5" text-anchor="end" font-size="10.5" fill="#6b7280">357</text>
+<line x1="76" y1="593.8" x2="936" y2="593.8" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="597.8" text-anchor="end" font-size="10.5" fill="#6b7280">330</text>
+<line x1="76" y1="650.0" x2="936" y2="650.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="68" y="654.0" text-anchor="end" font-size="10.5" fill="#6b7280">304</text>
+<polygon points="76.0,547.1 248.0,505.7 420.0,485.9 592.0,470.7 764.0,459.1 936.0,450.4 936.0,629.9 764.0,618.2 592.0,613.9 420.0,602.2 248.0,584.8 76.0,547.1" fill="rgba(15,118,110,0.09)"/>
+<polygon points="76.0,547.1 248.0,529.5 420.0,514.6 592.0,511.2 764.0,509.9 936.0,499.6 936.0,591.0 764.0,585.0 592.0,583.2 420.0,578.6 248.0,567.1 76.0,547.1" fill="rgba(15,118,110,0.17)"/>
+<polyline points="76.0,547.1 248.0,505.7 420.0,485.9 592.0,470.7 764.0,459.1 936.0,450.4" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+<polyline points="76.0,547.1 248.0,547.4 420.0,546.7 592.0,546.6 764.0,549.2 936.0,546.9" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,3"/>
+<polyline points="76.0,547.1 248.0,584.8 420.0,602.2 592.0,613.9 764.0,618.2 936.0,629.9" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+<polyline points="76.0,547.1 248.0,618.3 420.0,522.5 592.0,553.3 764.0,567.9 936.0,544.4" fill="none" stroke="#111827" stroke-width="2.8"/>
+<text x="248.0" y="498.7" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">371.5</text>
+<text x="420.0" y="478.9" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">380.8</text>
+<text x="592.0" y="463.7" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">387.9</text>
+<text x="764.0" y="452.1" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">393.3</text>
+<text x="936.0" y="443.4" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">397.4</text>
+<text x="248.0" y="598.8" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">334.4</text>
+<text x="420.0" y="616.2" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">326.3</text>
+<text x="592.0" y="627.9" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">320.8</text>
+<text x="764.0" y="632.2" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">318.8</text>
+<text x="936.0" y="643.9" text-anchor="middle" font-size="10" font-weight="700" fill="#e11d48">313.3</text>
+<circle cx="76.0" cy="547.1" r="5.2" fill="#d97706"/>
+<text x="92.0" y="537.1" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d97706">352.1</text>
+<circle cx="248.0" cy="618.3" r="5.2" fill="#111827"/>
+<text x="248.0" y="634.3" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111827">318.7</text>
+<circle cx="420.0" cy="522.5" r="5.2" fill="#111827"/>
+<text x="420.0" y="512.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111827">363.6</text>
+<circle cx="592.0" cy="553.3" r="5.2" fill="#111827"/>
+<text x="592.0" y="543.3" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111827">349.2</text>
+<circle cx="764.0" cy="567.9" r="5.2" fill="#111827"/>
+<text x="764.0" y="557.9" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111827">342.3</text>
+<circle cx="936.0" cy="544.4" r="5.2" fill="#111827"/>
+<text x="936.0" y="534.4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#111827">353.3</text>
+<text x="76.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-19</text>
+<text x="76.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(T-1)</text>
+<text x="248.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-20</text>
+<text x="248.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(+1日)</text>
+<text x="420.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-23</text>
+<text x="420.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(+2日)</text>
+<text x="592.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-24</text>
+<text x="592.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(+3日)</text>
+<text x="764.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-25</text>
+<text x="764.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(+4日)</text>
+<text x="936.0" y="668" text-anchor="middle" font-size="10.5" fill="#374151">2026-11-27</text>
+<text x="936.0" y="683" text-anchor="middle" font-size="10" fill="#6b7280">(+5日)</text>
+<g transform="translate(76, 706)" font-size="11" fill="#374151"><line x1="0" y1="0" x2="22" y2="0" stroke="#111827" stroke-width="2.8"/><text x="28" y="4">真實收盤價</text><line x1="115" y1="0" x2="137" y2="0" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/><text x="143" y="4">80% 上限 (P90)</text><rect x="255" y="-6" width="18" height="12" fill="rgba(15,118,110,0.22)"/><text x="279" y="4">50% 核心區間 (P25～P75)</text><line x1="440" y1="0" x2="462" y2="0" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,3"/><text x="468" y="4">中位參考 (P50)</text><line x1="575" y1="0" x2="597" y2="0" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/><text x="603" y="4">80% 下限 (P10)</text><circle cx="725" cy="0" r="5" fill="#d97706"/><text x="736" y="4">起始 / T-1 基準點</text></g>
+</svg>
